@@ -17,7 +17,6 @@ mod watcher;
 use gtk::prelude::*;
 use gtk::{gdk, gio, glib, pango};
 use history::{Entry, Kind};
-use std::borrow::Cow;
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -145,7 +144,6 @@ struct Ui {
     rows: RefCell<Vec<RowInfo>>,
     history: RefCell<history::History>,
     config: RefCell<config::Config>,
-    clipboard: RefCell<Option<arboard::Clipboard>>,
     paster: RefCell<paste::Paster>,
     ignore_passwords: Arc<AtomicBool>,
     was_active: Cell<bool>,
@@ -287,7 +285,6 @@ impl Ui {
             scroller,
             rows: RefCell::new(Vec::new()),
             history: RefCell::new(history),
-            clipboard: RefCell::new(arboard::Clipboard::new().ok()),
             paster: RefCell::new(paster),
             ignore_passwords: Arc::new(AtomicBool::new(config.ignore_passwords)),
             config: RefCell::new(config),
@@ -964,30 +961,24 @@ impl Ui {
     fn paste(self: &Rc<Self>, id: &str) {
         let Some(e) = self.history.borrow().get(id).cloned() else { return };
         let dir = self.history.borrow().dir.clone();
-        let ok = {
-            let mut cb = self.clipboard.borrow_mut();
-            if cb.is_none() {
-                *cb = arboard::Clipboard::new().ok();
+        // Through GTK's own clipboard: it lives on the same display connection
+        // as the window, so it keeps working for as long as the app runs.
+        // (A separate clipboard connection could quietly stop working after a
+        // while — the history kept filling up, but choosing an item no longer
+        // replaced what Ctrl+V pastes.)
+        let clip = gtk::prelude::WidgetExt::display(&self.win).clipboard();
+        let ok = match e.kind {
+            Kind::Text => {
+                clip.set_text(&e.text.clone().unwrap_or_default());
+                true
             }
-            match cb.as_mut() {
-                None => false,
-                Some(cb) => match e.kind {
-                    Kind::Text => cb.set_text(e.text.clone().unwrap_or_default()).is_ok(),
-                    Kind::Image => match image::open(e.image_path(&dir)) {
-                        Ok(img) => {
-                            let rgba = img.to_rgba8();
-                            let (w, h) = rgba.dimensions();
-                            cb.set_image(arboard::ImageData {
-                                width: w as usize,
-                                height: h as usize,
-                                bytes: Cow::Owned(rgba.into_raw()),
-                            })
-                            .is_ok()
-                        }
-                        Err(_) => false,
-                    },
-                },
-            }
+            Kind::Image => match gdk::Texture::from_filename(e.image_path(&dir)) {
+                Ok(tex) => {
+                    clip.set_texture(&tex);
+                    true
+                }
+                Err(_) => false,
+            },
         };
         if !ok {
             eprintln!("clipshelf: could not set the clipboard");
