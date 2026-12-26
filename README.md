@@ -150,6 +150,10 @@ clipshelf --quit        stop the background service
 
 Contributions are welcome. **Translations:** each language is a short table of strings in `src/i18n.rs`. The current translations were written carefully but not all were reviewed by native speakers — if something sounds off in your language, please open an issue or a pull request.
 
+## Support
+
+ClipShelf is free. If it is useful to you, you can support its development through [GitHub Sponsors](https://github.com/sponsors/idanbarir).
+
 ## License
 
 [MIT](LICENSE) — free to use, change and share.
