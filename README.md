@@ -21,6 +21,9 @@ That's it. Nothing to configure, no settings maze.
 - ⌨️ **Ctrl+Super+V** as a backup shortcut: on some systems (IBus older than 1.5.31, e.g. Ubuntu 24.04 and Zorin OS 18) Super+V doesn't work inside text fields while a Hebrew, Arabic or other non-Latin keyboard layout is active; Ctrl+Super+V always does
 - 🪶 Small native GTK 4 app written in Rust (~1 MB), no background polling — it reacts to clipboard events
 
+
+![ClipShelf open next to the system tray](docs/screenshot.png)
+
 ## Updates
 
 ClipShelf checks for a new version a few minutes after it starts and then
