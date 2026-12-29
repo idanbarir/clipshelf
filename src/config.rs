@@ -30,6 +30,8 @@ pub struct Config {
     /// "flyout": a small borderless panel next to the system tray, not in the
     /// taskbar (like Windows). "window": a regular window.
     pub popup_style: String,
+    /// Look for a newer version on GitHub twice a day (nothing else is sent).
+    pub check_updates: bool,
 }
 
 impl Default for Config {
@@ -45,6 +47,7 @@ impl Default for Config {
             language: "auto".into(),
             tray_icon: true,
             popup_style: "flyout".into(),
+            check_updates: true,
         }
     }
 }

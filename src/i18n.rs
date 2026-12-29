@@ -48,6 +48,16 @@ pub struct Strings {
     pub about_comment: &'static str,
     pub close: &'static str,
     pub version: &'static str,
+    // updates and feedback
+    pub s_updates: &'static str,
+    /// "{v}" is replaced with the new version number.
+    pub upd_title: &'static str,
+    pub upd_body: &'static str,
+    pub upd_now: &'static str,
+    /// Menu item; "{v}" is replaced with the new version number.
+    pub upd_menu: &'static str,
+    pub upd_failed: &'static str,
+    pub feedback: &'static str,
 }
 
 static EN: Strings = Strings {
@@ -89,6 +99,13 @@ static EN: Strings = Strings {
     about_comment: "Clipboard history for Linux, just like Win+V on Windows",
     close: "Close",
     version: "Version",
+    s_updates: "Check for updates",
+    upd_title: "ClipShelf {v} is available",
+    upd_body: "Click Update to install it. You will be asked for your password.",
+    upd_now: "Update",
+    upd_menu: "Update to version {v}…",
+    upd_failed: "The update could not be installed. You can download it from the ClipShelf page on GitHub.",
+    feedback: "Report a problem or suggest an idea…",
 };
 
 static HE: Strings = Strings {
@@ -130,6 +147,13 @@ static HE: Strings = Strings {
     about_comment: "היסטוריית לוח העתקה ללינוקס, בדיוק כמו Win+V בווינדוס",
     close: "סגירה",
     version: "גרסה",
+    s_updates: "בדיקת עדכונים",
+    upd_title: "גרסה {v} של ClipShelf זמינה",
+    upd_body: "לחץ על \"עדכון\" כדי להתקין אותה. המערכת תבקש את הסיסמה שלך.",
+    upd_now: "עדכון",
+    upd_menu: "עדכון לגרסה {v}…",
+    upd_failed: "לא ניתן היה להתקין את העדכון. אפשר להוריד אותו מהדף של ClipShelf ב־GitHub.",
+    feedback: "דיווח על בעיה או הצעה…",
 };
 
 static AR: Strings = Strings {
@@ -171,6 +195,13 @@ static AR: Strings = Strings {
     about_comment: "سجل الحافظة للينكس، تمامًا مثل Win+V في ويندوز",
     close: "إغلاق",
     version: "الإصدار",
+    s_updates: "التحقق من التحديثات",
+    upd_title: "الإصدار {v} من ClipShelf متاح",
+    upd_body: "انقر على \"تحديث\" لتثبيته. ستُطلب منك كلمة المرور.",
+    upd_now: "تحديث",
+    upd_menu: "التحديث إلى الإصدار {v}…",
+    upd_failed: "تعذّر تثبيت التحديث. يمكنك تنزيله من صفحة ClipShelf على GitHub.",
+    feedback: "الإبلاغ عن مشكلة أو اقتراح فكرة…",
 };
 
 static DE: Strings = Strings {
@@ -212,6 +243,13 @@ static DE: Strings = Strings {
     about_comment: "Zwischenablage-Verlauf für Linux – wie Win+V unter Windows",
     close: "Schließen",
     version: "Version",
+    s_updates: "Nach Updates suchen",
+    upd_title: "ClipShelf {v} ist verfügbar",
+    upd_body: "Klicke auf „Aktualisieren“, um es zu installieren. Du wirst nach deinem Passwort gefragt.",
+    upd_now: "Aktualisieren",
+    upd_menu: "Auf Version {v} aktualisieren…",
+    upd_failed: "Das Update konnte nicht installiert werden. Du kannst es von der ClipShelf-Seite auf GitHub herunterladen.",
+    feedback: "Problem melden oder Idee vorschlagen…",
 };
 
 static ES: Strings = Strings {
@@ -253,6 +291,13 @@ static ES: Strings = Strings {
     about_comment: "Historial del portapapeles para Linux, como Win+V en Windows",
     close: "Cerrar",
     version: "Versión",
+    s_updates: "Buscar actualizaciones",
+    upd_title: "ClipShelf {v} está disponible",
+    upd_body: "Haz clic en Actualizar para instalarla. Se te pedirá tu contraseña.",
+    upd_now: "Actualizar",
+    upd_menu: "Actualizar a la versión {v}…",
+    upd_failed: "No se pudo instalar la actualización. Puedes descargarla desde la página de ClipShelf en GitHub.",
+    feedback: "Informar de un problema o sugerir una idea…",
 };
 
 static FR: Strings = Strings {
@@ -294,6 +339,13 @@ static FR: Strings = Strings {
     about_comment: "Historique du presse-papiers pour Linux, comme Win+V sous Windows",
     close: "Fermer",
     version: "Version",
+    s_updates: "Rechercher des mises à jour",
+    upd_title: "ClipShelf {v} est disponible",
+    upd_body: "Cliquez sur Mettre à jour pour l’installer. Votre mot de passe vous sera demandé.",
+    upd_now: "Mettre à jour",
+    upd_menu: "Mettre à jour vers la version {v}…",
+    upd_failed: "La mise à jour n’a pas pu être installée. Vous pouvez la télécharger depuis la page de ClipShelf sur GitHub.",
+    feedback: "Signaler un problème ou proposer une idée…",
 };
 
 static IT: Strings = Strings {
@@ -335,6 +387,13 @@ static IT: Strings = Strings {
     about_comment: "Cronologia degli appunti per Linux, come Win+V in Windows",
     close: "Chiudi",
     version: "Versione",
+    s_updates: "Cerca aggiornamenti",
+    upd_title: "ClipShelf {v} è disponibile",
+    upd_body: "Fai clic su Aggiorna per installarla. Ti verrà chiesta la password.",
+    upd_now: "Aggiorna",
+    upd_menu: "Aggiorna alla versione {v}…",
+    upd_failed: "Non è stato possibile installare l’aggiornamento. Puoi scaricarlo dalla pagina di ClipShelf su GitHub.",
+    feedback: "Segnala un problema o suggerisci un’idea…",
 };
 
 static NL: Strings = Strings {
@@ -376,6 +435,13 @@ static NL: Strings = Strings {
     about_comment: "Klembordgeschiedenis voor Linux, net als Win+V in Windows",
     close: "Sluiten",
     version: "Versie",
+    s_updates: "Zoeken naar updates",
+    upd_title: "ClipShelf {v} is beschikbaar",
+    upd_body: "Klik op Bijwerken om de update te installeren. Je wordt om je wachtwoord gevraagd.",
+    upd_now: "Bijwerken",
+    upd_menu: "Bijwerken naar versie {v}…",
+    upd_failed: "De update kon niet worden geïnstalleerd. Je kunt hem downloaden van de ClipShelf-pagina op GitHub.",
+    feedback: "Probleem melden of idee voorstellen…",
 };
 
 static PL: Strings = Strings {
@@ -417,6 +483,13 @@ static PL: Strings = Strings {
     about_comment: "Historia schowka dla Linuksa, jak Win+V w Windows",
     close: "Zamknij",
     version: "Wersja",
+    s_updates: "Sprawdzaj aktualizacje",
+    upd_title: "Dostępny jest ClipShelf {v}",
+    upd_body: "Kliknij Aktualizuj, aby zainstalować. Zostaniesz poproszony o hasło.",
+    upd_now: "Aktualizuj",
+    upd_menu: "Aktualizuj do wersji {v}…",
+    upd_failed: "Nie udało się zainstalować aktualizacji. Możesz ją pobrać ze strony ClipShelf w serwisie GitHub.",
+    feedback: "Zgłoś problem lub zaproponuj pomysł…",
 };
 
 // Worded to read naturally in both European and Brazilian Portuguese.
@@ -459,6 +532,13 @@ static PT: Strings = Strings {
     about_comment: "Histórico da área de transferência para Linux, como o Win+V no Windows",
     close: "Fechar",
     version: "Versão",
+    s_updates: "Procurar atualizações",
+    upd_title: "O ClipShelf {v} está disponível",
+    upd_body: "Clique em Atualizar para instalar. Sua senha será solicitada.",
+    upd_now: "Atualizar",
+    upd_menu: "Atualizar para a versão {v}…",
+    upd_failed: "Não foi possível instalar a atualização. Você pode baixá-la na página do ClipShelf no GitHub.",
+    feedback: "Relatar um problema ou sugerir uma ideia…",
 };
 
 static RU: Strings = Strings {
@@ -500,6 +580,13 @@ static RU: Strings = Strings {
     about_comment: "История буфера обмена для Linux — как Win+V в Windows",
     close: "Закрыть",
     version: "Версия",
+    s_updates: "Проверять обновления",
+    upd_title: "Доступна версия ClipShelf {v}",
+    upd_body: "Нажмите «Обновить», чтобы установить её. Потребуется ввести пароль.",
+    upd_now: "Обновить",
+    upd_menu: "Обновить до версии {v}…",
+    upd_failed: "Не удалось установить обновление. Его можно скачать со страницы ClipShelf на GitHub.",
+    feedback: "Сообщить о проблеме или предложить идею…",
 };
 
 static TR: Strings = Strings {
@@ -541,6 +628,13 @@ static TR: Strings = Strings {
     about_comment: "Linux için pano geçmişi, Windows'taki Win+V gibi",
     close: "Kapat",
     version: "Sürüm",
+    s_updates: "Güncellemeleri denetle",
+    upd_title: "ClipShelf {v} kullanıma sunuldu",
+    upd_body: "Yüklemek için Güncelle'ye tıklayın. Parolanız sorulacak.",
+    upd_now: "Güncelle",
+    upd_menu: "{v} sürümüne güncelle…",
+    upd_failed: "Güncelleme yüklenemedi. ClipShelf'in GitHub sayfasından indirebilirsiniz.",
+    feedback: "Sorun bildir veya fikir öner…",
 };
 
 static UK: Strings = Strings {
@@ -582,6 +676,13 @@ static UK: Strings = Strings {
     about_comment: "Історія буфера обміну для Linux — як Win+V у Windows",
     close: "Закрити",
     version: "Версія",
+    s_updates: "Перевіряти оновлення",
+    upd_title: "Доступна версія ClipShelf {v}",
+    upd_body: "Натисніть «Оновити», щоб установити її. Потрібно буде ввести пароль.",
+    upd_now: "Оновити",
+    upd_menu: "Оновити до версії {v}…",
+    upd_failed: "Не вдалося встановити оновлення. Його можна завантажити зі сторінки ClipShelf на GitHub.",
+    feedback: "Повідомити про проблему або запропонувати ідею…",
 };
 
 /// (code, name in its own language, strings)

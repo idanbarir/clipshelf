@@ -1,0 +1,16 @@
+name: Suggest an idea
+description: Something ClipShelf could do, or do better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What would you like ClipShelf to do, and how would it help you?
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?
+      description: Examples from other programs, sketches, screenshots…

@@ -1,0 +1,17 @@
+#!/bin/sh
+# ClipShelf's updater. ClipShelf runs it through pkexec, so it runs as
+# administrator after the system asked for the user's password. It installs
+# the given file only if it is a ClipShelf package.
+set -eu
+[ "$#" -eq 1 ] && [ -f "$1" ] || { echo "usage: install-update FILE.deb" >&2; exit 2; }
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+# Work on our own copy, so the file can't change between the check and the install.
+cp -- "$1" "$tmp/update.deb"
+chmod 644 "$tmp/update.deb"
+if [ "$(dpkg-deb --field "$tmp/update.deb" Package 2>/dev/null)" != "clipshelf" ]; then
+    echo "install-update: not a ClipShelf package" >&2
+    exit 3
+fi
+chmod 755 "$tmp"   # apt reads local packages as its own unprivileged user
+DEBIAN_FRONTEND=noninteractive apt-get install -y "$tmp/update.deb"

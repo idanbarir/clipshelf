@@ -33,6 +33,11 @@ jobs:
           cp -r data/* "$name/data/"
           tar czf "$name.tar.gz" "$name"
           echo "ARCHIVE=$name.tar.gz" >> "$GITHUB_ENV"
+      # The app's updater checks the .deb it downloads against this file.
+      - name: Checksums
+        run: |
+          { sha256sum "$ARCHIVE"; (cd target/debian && sha256sum *.deb); } > SHA256SUMS
+          cat SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
           name: clipshelf-linux-x86_64
@@ -58,4 +63,5 @@ jobs:
           files: |
             ${{ env.ARCHIVE }}
             ${{ env.DEB }}
+            SHA256SUMS
           generate_release_notes: true

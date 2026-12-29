@@ -11,6 +11,7 @@ mod history;
 mod i18n;
 mod paste;
 mod setup;
+mod update;
 mod tray;
 mod watcher;
 
@@ -56,6 +57,7 @@ USAGE:
     clipshelf --background  start the background service without showing anything
     clipshelf --quit        stop the background service
     clipshelf --version
+    clipshelf --check-update  tell whether a newer version is out
 
 Settings: ~/.config/clipshelf/config.json
 History:  ~/.local/share/clipshelf/"
@@ -71,6 +73,17 @@ fn main() -> glib::ExitCode {
         Some("toggle") | Some("--toggle") => "toggle",
         Some("background") | Some("--background") | Some("--daemon") | Some("-b") => "background",
         Some("quit") | Some("--quit") => "quit",
+        Some("--check-update") => {
+            match update::latest() {
+                Ok(r) if update::newer(&r.version, VERSION) => println!("clipshelf {VERSION}: version {} is available", r.version),
+                Ok(_) => println!("clipshelf {VERSION} is the latest version"),
+                Err(e) => {
+                    eprintln!("clipshelf: could not check for updates: {e}");
+                    return glib::ExitCode::FAILURE;
+                }
+            }
+            return glib::ExitCode::SUCCESS;
+        }
         Some("--version") | Some("-V") => {
             println!("clipshelf {VERSION}");
             return glib::ExitCode::SUCCESS;
@@ -103,7 +116,9 @@ fn main() -> glib::ExitCode {
             // Keep running in the background after the window is hidden.
             std::mem::forget(app.hold());
             setup::run();
-            *ui.borrow_mut() = Some(Ui::new(app));
+            let u = Ui::new(app);
+            u.start_update_checks(app);
+            *ui.borrow_mut() = Some(u);
         });
     }
     {
@@ -157,6 +172,9 @@ struct Ui {
     /// The ☰ menu is open.
     menu_open: Cell<bool>,
     menu_btn: gtk::MenuButton,
+    /// A newer release, once found (see src/update.rs).
+    update: RefCell<Option<update::Release>>,
+    updating: Cell<bool>,
     /// When the popup was last hidden (to make a tray click a real toggle).
     hidden_at: Cell<Option<Instant>>,
     t: &'static i18n::Strings,
@@ -202,7 +220,7 @@ impl Ui {
         clear_btn.add_css_class("destructive-action");
         clear_btn.set_tooltip_text(Some(t.clear_all_tip));
         header.pack_start(&clear_btn);
-        let menu = build_menu(t);
+        let menu = build_menu(t, None);
         let menu_btn = gtk::MenuButton::new();
         menu_btn.set_icon_name("open-menu-symbolic");
         menu_btn.set_menu_model(Some(&menu));
@@ -294,6 +312,8 @@ impl Ui {
             dialog_open: Cell::new(false),
             menu_open: Cell::new(false),
             menu_btn: menu_btn.clone(),
+            update: RefCell::new(None),
+            updating: Cell::new(false),
             hidden_at: Cell::new(None),
             t,
         });
@@ -575,6 +595,11 @@ impl Ui {
     /// Quits and starts again in the background (used after changing the language).
     fn restart(&self) {
         if let Ok(exe) = std::env::current_exe() {
+            // After an update replaced the program, Linux reports its old path
+            // as "/usr/bin/clipshelf (deleted)": start the new one instead.
+            let exe = std::path::PathBuf::from(
+                exe.to_string_lossy().trim_end_matches(" (deleted)").to_string(),
+            );
             let _ = std::process::Command::new("sh")
                 .arg("-c")
                 .arg("sleep 0.8; exec \"$0\" --background")
@@ -675,9 +700,132 @@ impl Ui {
         self.win.add_action(&toggle("tray", cfg.tray_icon, Rc::new(move |v| {
             ap(&|_, c| c.tray_icon = v, true)
         })));
+        let ap = apply.clone();
+        self.win.add_action(&toggle("updates", cfg.check_updates, Rc::new(move |v| {
+            ap(&|_, c| c.check_updates = v, false)
+        })));
+        let fb = gio::SimpleAction::new("feedback", None);
+        {
+            let w = Rc::downgrade(self);
+            fb.connect_activate(move |_, _| {
+                if let Some(ui) = w.upgrade() {
+                    ui.hide();
+                }
+                let _ = gio::AppInfo::launch_default_for_uri(
+                    "https://github.com/idanbarir/clipshelf/issues/new/choose",
+                    gio::AppLaunchContext::NONE,
+                );
+            });
+        }
+        self.win.add_action(&fb);
         let oc = gio::SimpleAction::new("open-config", None);
         oc.connect_activate(|_, _| open_config_file());
         self.win.add_action(&oc);
+    }
+
+    /// Looks for a newer release a few minutes after starting, then twice a day.
+    fn start_update_checks(self: &Rc<Self>, app: &gtk::Application) {
+        let act = gio::SimpleAction::new("update", None);
+        let w = Rc::downgrade(self);
+        act.connect_activate(move |_, _| {
+            if let Some(ui) = w.upgrade() {
+                ui.run_update();
+            }
+        });
+        app.add_action(&act);
+        let page = gio::SimpleAction::new("open-page", None);
+        page.connect_activate(|_, _| {
+            let _ = gio::AppInfo::launch_default_for_uri(update::PAGE, gio::AppLaunchContext::NONE);
+        });
+        app.add_action(&page);
+
+        let w = Rc::downgrade(self);
+        glib::timeout_add_seconds_local(180, move || {
+            if let Some(ui) = w.upgrade() {
+                ui.check_for_update();
+            }
+            glib::ControlFlow::Break
+        });
+        let w = Rc::downgrade(self);
+        glib::timeout_add_seconds_local(12 * 3600, move || {
+            match w.upgrade() {
+                Some(ui) => {
+                    ui.check_for_update();
+                    glib::ControlFlow::Continue
+                }
+                None => glib::ControlFlow::Break,
+            }
+        });
+    }
+
+    fn check_for_update(self: &Rc<Self>) {
+        if !self.config.borrow().check_updates {
+            return;
+        }
+        let w = Rc::downgrade(self);
+        glib::spawn_future_local(async move {
+            let Ok(Ok(r)) = gio::spawn_blocking(update::latest).await else { return };
+            let Some(ui) = w.upgrade() else { return };
+            if !update::newer(&r.version, update::NOW) {
+                return;
+            }
+            let v = r.version.clone();
+            *ui.update.borrow_mut() = Some(r);
+            if let Some(pop) = ui.menu_btn.popover().and_downcast::<gtk::PopoverMenu>() {
+                pop.set_menu_model(Some(&build_menu(ui.t, Some(&v))));
+            }
+            if !update::already_notified(&v) {
+                update::mark_notified(&v);
+                let n = gio::Notification::new(&ui.t.upd_title.replace("{v}", &v));
+                if update::can_install() {
+                    n.set_body(Some(ui.t.upd_body));
+                }
+                n.add_button(ui.t.upd_now, "app.update");
+                n.set_default_action("app.update");
+                if let Some(app) = ui.win.application() {
+                    app.send_notification(Some("update"), &n);
+                }
+            }
+        });
+    }
+
+    /// Downloads, checks and installs the new version, then starts it.
+    fn run_update(self: &Rc<Self>) {
+        let Some(r) = self.update.borrow().clone() else {
+            let _ = gio::AppInfo::launch_default_for_uri(update::PAGE, gio::AppLaunchContext::NONE);
+            return;
+        };
+        if !update::can_install() {
+            let _ = gio::AppInfo::launch_default_for_uri(update::PAGE, gio::AppLaunchContext::NONE);
+            return;
+        }
+        if self.updating.replace(true) {
+            return;
+        }
+        self.hide();
+        if let Some(app) = self.win.application() {
+            app.withdraw_notification("update");
+        }
+        let w = Rc::downgrade(self);
+        glib::spawn_future_local(async move {
+            let res = gio::spawn_blocking(move || update::download(&r).and_then(|p| update::install(&p)))
+                .await
+                .unwrap_or_else(|_| Err("crashed".into()));
+            let Some(ui) = w.upgrade() else { return };
+            ui.updating.set(false);
+            match res {
+                Ok(true) => ui.restart(),
+                Ok(false) => {} // password dialog dismissed
+                Err(e) => {
+                    eprintln!("clipshelf: update failed: {e}");
+                    let n = gio::Notification::new(ui.t.upd_failed);
+                    n.set_default_action("app.open-page");
+                    if let Some(app) = ui.win.application() {
+                        app.send_notification(Some("update"), &n);
+                    }
+                }
+            }
+        });
     }
 
     fn show(self: &Rc<Self>) {
@@ -1029,7 +1177,7 @@ fn open_config_file() {
 }
 
 /// The ☰ menu: Settings (a submenu of checkable/radio items), About, Quit.
-fn build_menu(t: &'static i18n::Strings) -> gio::Menu {
+fn build_menu(t: &'static i18n::Strings, update: Option<&str>) -> gio::Menu {
     let radio = |label: &str, action: &str, value: &str| {
         let item = gio::MenuItem::new(Some(label), None);
         item.set_action_and_target_value(Some(action), Some(&value.to_variant()));
@@ -1068,12 +1216,19 @@ fn build_menu(t: &'static i18n::Strings) -> gio::Menu {
     settings.append_section(None, &behaviour);
 
     let advanced = gio::Menu::new();
+    advanced.append(Some(t.s_updates), Some("win.updates"));
     advanced.append(Some(t.tray_settings), Some("win.open-config"));
     settings.append_section(None, &advanced);
 
     let menu = gio::Menu::new();
+    if let Some(v) = update {
+        let top = gio::Menu::new();
+        top.append(Some(&t.upd_menu.replace("{v}", v)), Some("app.update"));
+        menu.append_section(None, &top);
+    }
     menu.append_submenu(Some(t.settings), &settings);
     let rest = gio::Menu::new();
+    rest.append(Some(t.feedback), Some("win.feedback"));
     rest.append(Some(t.about_menu), Some("win.about"));
     rest.append(Some(t.tray_quit), Some("win.quit"));
     menu.append_section(None, &rest);

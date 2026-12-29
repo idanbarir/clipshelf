@@ -21,6 +21,23 @@ That's it. Nothing to configure, no settings maze.
 - ⌨️ **Ctrl+Super+V** as a backup shortcut: on some systems (IBus older than 1.5.31, e.g. Ubuntu 24.04 and Zorin OS 18) Super+V doesn't work inside text fields while a Hebrew, Arabic or other non-Latin keyboard layout is active; Ctrl+Super+V always does
 - 🪶 Small native GTK 4 app written in Rust (~1 MB), no background polling — it reacts to clipboard events
 
+## Updates
+
+ClipShelf checks for a new version a few minutes after it starts and then
+twice a day. When there is one, a notification offers **Update**: ClipShelf
+downloads the new package, checks it against the release's `SHA256SUMS`, and
+installs it after your system asks for your password. The check only asks
+GitHub which version is the latest; nothing about you, your computer or your
+clipboard is sent. You can turn it off in ☰ → Settings → Check for updates, or
+check by hand with `clipshelf --check-update`.
+
+(Installed with the `.tar.gz` archive? Then **Update** opens the download page.)
+
+## Feedback
+
+Found a problem or have an idea? Use ☰ → **Report a problem or suggest an idea…**,
+or [open an issue](https://github.com/idanbarir/clipshelf/issues/new/choose) on GitHub.
+
 ## Install
 
 ### Ubuntu, Zorin OS, Linux Mint, Pop!_OS, Debian (recommended)

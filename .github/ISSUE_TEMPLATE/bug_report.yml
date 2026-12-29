@@ -1,0 +1,39 @@
+name: Report a problem
+description: Something in ClipShelf doesn't work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ClipShelf version
+      description: Shown in ☰ → About, or run `clipshelf --version`
+      placeholder: "0.11.0"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: Distribution and desktop, e.g. "Zorin OS 18, Wayland" or "Ubuntu 24.04, X11"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Installed from
+      options:
+        - .deb package
+        - .tar.gz archive (install.sh)
+        - Built from source
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?
+      description: Screenshots, keyboard layouts you use, other clipboard tools you have installed…
