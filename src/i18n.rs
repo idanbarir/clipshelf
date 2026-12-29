@@ -58,6 +58,13 @@ pub struct Strings {
     pub upd_menu: &'static str,
     pub upd_failed: &'static str,
     pub feedback: &'static str,
+    // donations
+    pub donate_menu: &'static str,
+    pub donate_title: &'static str,
+    pub donate_text: &'static str,
+    pub donate_note: &'static str,
+    pub donate_copy: &'static str,
+    pub donate_copied: &'static str,
 }
 
 static EN: Strings = Strings {
@@ -106,6 +113,12 @@ static EN: Strings = Strings {
     upd_menu: "Update to version {v}…",
     upd_failed: "The update could not be installed. You can download it from the ClipShelf page on GitHub.",
     feedback: "Report a problem or suggest an idea…",
+    donate_menu: "Support ClipShelf…",
+    donate_title: "Support ClipShelf",
+    donate_text: "ClipShelf is free and will stay free. If it is useful to you, you can support its development with a donation in Bitcoin over Lightning, or through GitHub Sponsors.",
+    donate_note: "Scan with a Bitcoin wallet that supports Lightning, or copy the address into it.",
+    donate_copy: "Copy address",
+    donate_copied: "Copied",
 };
 
 static HE: Strings = Strings {
@@ -154,6 +167,12 @@ static HE: Strings = Strings {
     upd_menu: "עדכון לגרסה {v}…",
     upd_failed: "לא ניתן היה להתקין את העדכון. אפשר להוריד אותו מהדף של ClipShelf ב־GitHub.",
     feedback: "דיווח על בעיה או הצעה…",
+    donate_menu: "תמיכה ב־ClipShelf…",
+    donate_title: "תמיכה ב־ClipShelf",
+    donate_text: "ClipShelf חינמית ותישאר חינמית. אם היא מועילה לך, אפשר לתמוך בפיתוח שלה בתרומה בביטקוין דרך Lightning, או דרך GitHub Sponsors.",
+    donate_note: "אפשר לסרוק בארנק ביטקוין שתומך ב־Lightning, או להעתיק אליו את הכתובת.",
+    donate_copy: "העתקת הכתובת",
+    donate_copied: "הועתק",
 };
 
 static AR: Strings = Strings {
@@ -202,6 +221,12 @@ static AR: Strings = Strings {
     upd_menu: "التحديث إلى الإصدار {v}…",
     upd_failed: "تعذّر تثبيت التحديث. يمكنك تنزيله من صفحة ClipShelf على GitHub.",
     feedback: "الإبلاغ عن مشكلة أو اقتراح فكرة…",
+    donate_menu: "دعم ClipShelf…",
+    donate_title: "دعم ClipShelf",
+    donate_text: "‏ClipShelf مجاني وسيبقى مجانيًا. إذا كان مفيدًا لك، يمكنك دعم تطويره بالتبرع بالبيتكوين عبر Lightning، أو من خلال GitHub Sponsors.",
+    donate_note: "امسح الرمز بمحفظة بيتكوين تدعم Lightning، أو انسخ العنوان إليها.",
+    donate_copy: "نسخ العنوان",
+    donate_copied: "تم النسخ",
 };
 
 static DE: Strings = Strings {
@@ -250,6 +275,12 @@ static DE: Strings = Strings {
     upd_menu: "Auf Version {v} aktualisieren…",
     upd_failed: "Das Update konnte nicht installiert werden. Du kannst es von der ClipShelf-Seite auf GitHub herunterladen.",
     feedback: "Problem melden oder Idee vorschlagen…",
+    donate_menu: "ClipShelf unterstützen…",
+    donate_title: "ClipShelf unterstützen",
+    donate_text: "ClipShelf ist kostenlos und bleibt es. Wenn es dir nützt, kannst du die Entwicklung mit einer Bitcoin-Spende über Lightning oder über GitHub Sponsors unterstützen.",
+    donate_note: "Scanne den Code mit einer Bitcoin-Wallet, die Lightning unterstützt, oder kopiere die Adresse hinein.",
+    donate_copy: "Adresse kopieren",
+    donate_copied: "Kopiert",
 };
 
 static ES: Strings = Strings {
@@ -298,6 +329,12 @@ static ES: Strings = Strings {
     upd_menu: "Actualizar a la versión {v}…",
     upd_failed: "No se pudo instalar la actualización. Puedes descargarla desde la página de ClipShelf en GitHub.",
     feedback: "Informar de un problema o sugerir una idea…",
+    donate_menu: "Apoyar ClipShelf…",
+    donate_title: "Apoyar ClipShelf",
+    donate_text: "ClipShelf es gratuito y lo seguirá siendo. Si te resulta útil, puedes apoyar su desarrollo con una donación en Bitcoin por Lightning o a través de GitHub Sponsors.",
+    donate_note: "Escanea el código con una cartera de Bitcoin compatible con Lightning, o copia la dirección en ella.",
+    donate_copy: "Copiar dirección",
+    donate_copied: "Copiado",
 };
 
 static FR: Strings = Strings {
@@ -346,6 +383,12 @@ static FR: Strings = Strings {
     upd_menu: "Mettre à jour vers la version {v}…",
     upd_failed: "La mise à jour n’a pas pu être installée. Vous pouvez la télécharger depuis la page de ClipShelf sur GitHub.",
     feedback: "Signaler un problème ou proposer une idée…",
+    donate_menu: "Soutenir ClipShelf…",
+    donate_title: "Soutenir ClipShelf",
+    donate_text: "ClipShelf est gratuit et le restera. S’il vous est utile, vous pouvez soutenir son développement par un don en Bitcoin via Lightning, ou par GitHub Sponsors.",
+    donate_note: "Scannez le code avec un portefeuille Bitcoin compatible Lightning, ou copiez-y l’adresse.",
+    donate_copy: "Copier l’adresse",
+    donate_copied: "Copié",
 };
 
 static IT: Strings = Strings {
@@ -394,6 +437,12 @@ static IT: Strings = Strings {
     upd_menu: "Aggiorna alla versione {v}…",
     upd_failed: "Non è stato possibile installare l’aggiornamento. Puoi scaricarlo dalla pagina di ClipShelf su GitHub.",
     feedback: "Segnala un problema o suggerisci un’idea…",
+    donate_menu: "Sostieni ClipShelf…",
+    donate_title: "Sostieni ClipShelf",
+    donate_text: "ClipShelf è gratuito e resterà tale. Se ti è utile, puoi sostenerne lo sviluppo con una donazione in Bitcoin tramite Lightning o con GitHub Sponsors.",
+    donate_note: "Scansiona il codice con un portafoglio Bitcoin che supporta Lightning, oppure copiaci l’indirizzo.",
+    donate_copy: "Copia indirizzo",
+    donate_copied: "Copiato",
 };
 
 static NL: Strings = Strings {
@@ -442,6 +491,12 @@ static NL: Strings = Strings {
     upd_menu: "Bijwerken naar versie {v}…",
     upd_failed: "De update kon niet worden geïnstalleerd. Je kunt hem downloaden van de ClipShelf-pagina op GitHub.",
     feedback: "Probleem melden of idee voorstellen…",
+    donate_menu: "ClipShelf steunen…",
+    donate_title: "ClipShelf steunen",
+    donate_text: "ClipShelf is gratis en blijft gratis. Heb je er iets aan, dan kun je de ontwikkeling steunen met een donatie in Bitcoin via Lightning, of via GitHub Sponsors.",
+    donate_note: "Scan de code met een Bitcoin-wallet die Lightning ondersteunt, of kopieer het adres erin.",
+    donate_copy: "Adres kopiëren",
+    donate_copied: "Gekopieerd",
 };
 
 static PL: Strings = Strings {
@@ -490,6 +545,12 @@ static PL: Strings = Strings {
     upd_menu: "Aktualizuj do wersji {v}…",
     upd_failed: "Nie udało się zainstalować aktualizacji. Możesz ją pobrać ze strony ClipShelf w serwisie GitHub.",
     feedback: "Zgłoś problem lub zaproponuj pomysł…",
+    donate_menu: "Wesprzyj ClipShelf…",
+    donate_title: "Wesprzyj ClipShelf",
+    donate_text: "ClipShelf jest darmowy i taki pozostanie. Jeśli ci się przydaje, możesz wesprzeć jego rozwój darowizną w Bitcoinie przez Lightning lub przez GitHub Sponsors.",
+    donate_note: "Zeskanuj kod portfelem Bitcoin obsługującym Lightning albo skopiuj do niego adres.",
+    donate_copy: "Kopiuj adres",
+    donate_copied: "Skopiowano",
 };
 
 // Worded to read naturally in both European and Brazilian Portuguese.
@@ -539,6 +600,12 @@ static PT: Strings = Strings {
     upd_menu: "Atualizar para a versão {v}…",
     upd_failed: "Não foi possível instalar a atualização. Você pode baixá-la na página do ClipShelf no GitHub.",
     feedback: "Relatar um problema ou sugerir uma ideia…",
+    donate_menu: "Apoiar o ClipShelf…",
+    donate_title: "Apoiar o ClipShelf",
+    donate_text: "O ClipShelf é gratuito e vai continuar sendo. Se ele é útil para você, você pode apoiar o desenvolvimento com uma doação em Bitcoin pela Lightning ou pelo GitHub Sponsors.",
+    donate_note: "Escaneie o código com uma carteira de Bitcoin compatível com Lightning, ou copie o endereço para ela.",
+    donate_copy: "Copiar endereço",
+    donate_copied: "Copiado",
 };
 
 static RU: Strings = Strings {
@@ -587,6 +654,12 @@ static RU: Strings = Strings {
     upd_menu: "Обновить до версии {v}…",
     upd_failed: "Не удалось установить обновление. Его можно скачать со страницы ClipShelf на GitHub.",
     feedback: "Сообщить о проблеме или предложить идею…",
+    donate_menu: "Поддержать ClipShelf…",
+    donate_title: "Поддержать ClipShelf",
+    donate_text: "ClipShelf бесплатен и останется бесплатным. Если он вам полезен, вы можете поддержать разработку пожертвованием в биткоинах через Lightning или через GitHub Sponsors.",
+    donate_note: "Отсканируйте код кошельком Bitcoin с поддержкой Lightning или скопируйте в него адрес.",
+    donate_copy: "Скопировать адрес",
+    donate_copied: "Скопировано",
 };
 
 static TR: Strings = Strings {
@@ -635,6 +708,12 @@ static TR: Strings = Strings {
     upd_menu: "{v} sürümüne güncelle…",
     upd_failed: "Güncelleme yüklenemedi. ClipShelf'in GitHub sayfasından indirebilirsiniz.",
     feedback: "Sorun bildir veya fikir öner…",
+    donate_menu: "ClipShelf'i destekle…",
+    donate_title: "ClipShelf'i destekle",
+    donate_text: "ClipShelf ücretsizdir ve ücretsiz kalacak. İşinize yarıyorsa, geliştirilmesini Lightning üzerinden Bitcoin bağışıyla ya da GitHub Sponsors ile destekleyebilirsiniz.",
+    donate_note: "Kodu Lightning destekleyen bir Bitcoin cüzdanıyla tarayın ya da adresi cüzdana kopyalayın.",
+    donate_copy: "Adresi kopyala",
+    donate_copied: "Kopyalandı",
 };
 
 static UK: Strings = Strings {
@@ -683,6 +762,12 @@ static UK: Strings = Strings {
     upd_menu: "Оновити до версії {v}…",
     upd_failed: "Не вдалося встановити оновлення. Його можна завантажити зі сторінки ClipShelf на GitHub.",
     feedback: "Повідомити про проблему або запропонувати ідею…",
+    donate_menu: "Підтримати ClipShelf…",
+    donate_title: "Підтримати ClipShelf",
+    donate_text: "ClipShelf безкоштовний і залишиться таким. Якщо він вам корисний, ви можете підтримати розробку пожертвою в біткоїнах через Lightning або через GitHub Sponsors.",
+    donate_note: "Відскануйте код гаманцем Bitcoin із підтримкою Lightning або скопіюйте в нього адресу.",
+    donate_copy: "Скопіювати адресу",
+    donate_copied: "Скопійовано",
 };
 
 /// (code, name in its own language, strings)

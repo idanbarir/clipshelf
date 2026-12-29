@@ -27,6 +27,7 @@
   <launchable type="desktop-id">io.github.idanbarir.ClipShelf.desktop</launchable>
   <url type="homepage">https://github.com/idanbarir/clipshelf</url>
   <url type="bugtracker">https://github.com/idanbarir/clipshelf/issues</url>
+  <url type="donation">https://github.com/sponsors/idanbarir</url>
   <categories>
     <category>Utility</category>
   </categories>
@@ -40,6 +41,11 @@
   </provides>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.11.1" date="2026-12-29">
+      <description>
+        <p>New: ☰ → Support ClipShelf, for donations in Bitcoin over Lightning or through GitHub Sponsors.</p>
+      </description>
+    </release>
     <release version="0.11.0" date="2026-12-29">
       <description>
         <p>ClipShelf now tells you when a new version is out and installs it with one click. New menu item for reporting a problem or suggesting an idea.</p>

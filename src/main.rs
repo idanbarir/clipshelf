@@ -718,6 +718,16 @@ impl Ui {
             });
         }
         self.win.add_action(&fb);
+        let dn = gio::SimpleAction::new("donate", None);
+        {
+            let w = Rc::downgrade(self);
+            dn.connect_activate(move |_, _| {
+                if let Some(ui) = w.upgrade() {
+                    ui.open_donate();
+                }
+            });
+        }
+        self.win.add_action(&dn);
         let oc = gio::SimpleAction::new("open-config", None);
         oc.connect_activate(|_, _| open_config_file());
         self.win.add_action(&oc);
@@ -897,6 +907,96 @@ impl Ui {
             about.set_application(Some(&app));
         }
         about.present();
+    }
+
+    /// Donations: a Lightning address with its QR code, and GitHub Sponsors.
+    fn open_donate(&self) {
+        const LIGHTNING: &str = "quickproof974@walletofsatoshi.com";
+        const SPONSORS: &str = "https://github.com/sponsors/idanbarir";
+        self.hide();
+        let t = self.t;
+        let win = gtk::Window::builder()
+            .title(t.donate_title)
+            .resizable(false)
+            .default_width(380)
+            .build();
+        if let Some(app) = self.win.application() {
+            win.set_application(Some(&app));
+        }
+        let b = gtk::Box::new(gtk::Orientation::Vertical, 12);
+        b.set_margin_top(20);
+        b.set_margin_bottom(20);
+        b.set_margin_start(24);
+        b.set_margin_end(24);
+        let text = gtk::Label::new(Some(t.donate_text));
+        text.set_wrap(true);
+        text.set_max_width_chars(40);
+        text.set_justify(gtk::Justification::Center);
+        b.append(&text);
+        // The QR code, drawn from the runs of dark squares in data/lightning.svg
+        // ("Mx yhW…": W squares from column x on row y), so no image loader
+        // is needed.
+        let runs: Vec<(f64, f64, f64)> = include_str!("../data/lightning.svg")
+            .split('M')
+            .skip(2) // text before the first path, then the white background
+            .filter_map(|r| {
+                let (xy, rest) = r.split_once('h')?;
+                let (x, y) = xy.split_once(' ')?;
+                let w: String = rest.chars().take_while(|c| c.is_ascii_digit()).collect();
+                Some((x.parse().ok()?, y.parse().ok()?, w.parse().ok()?))
+            })
+            .collect();
+        let qr = gtk::DrawingArea::new();
+        qr.set_content_width(225);
+        qr.set_content_height(225);
+        qr.set_halign(gtk::Align::Center);
+        qr.set_draw_func(move |_, cr, w, h| {
+            let m = (w.min(h) as f64 / 45.0).floor().max(1.0);
+            cr.set_source_rgb(1.0, 1.0, 1.0);
+            cr.rectangle(0.0, 0.0, 45.0 * m, 45.0 * m);
+            let _ = cr.fill();
+            cr.set_source_rgb(0.0, 0.0, 0.0);
+            for (x, y, len) in &runs {
+                cr.rectangle(x * m, y * m, len * m, m);
+            }
+            let _ = cr.fill();
+        });
+        b.append(&qr);
+        let addr = gtk::Label::new(Some(LIGHTNING));
+        addr.set_selectable(true);
+        addr.set_focusable(false);
+        addr.add_css_class("heading");
+        b.append(&addr);
+        let note = gtk::Label::new(Some(t.donate_note));
+        note.set_wrap(true);
+        note.set_max_width_chars(40);
+        note.set_justify(gtk::Justification::Center);
+        note.add_css_class("dim-label");
+        b.append(&note);
+        let row = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+        row.set_halign(gtk::Align::Center);
+        let copy = gtk::Button::with_label(t.donate_copy);
+        copy.add_css_class("suggested-action");
+        copy.connect_clicked(|btn| {
+            gtk::prelude::WidgetExt::display(btn).clipboard().set_text(LIGHTNING);
+        });
+        let copied = t.donate_copied;
+        copy.connect_clicked(move |btn| btn.set_label(copied));
+        let sp = gtk::Button::with_label("GitHub Sponsors");
+        sp.connect_clicked(|_| {
+            let _ = gio::AppInfo::launch_default_for_uri(SPONSORS, gio::AppLaunchContext::NONE);
+        });
+        let close = gtk::Button::with_label(t.close);
+        {
+            let w = win.clone();
+            close.connect_clicked(move |_| w.close());
+        }
+        row.append(&copy);
+        row.append(&sp);
+        row.append(&close);
+        b.append(&row);
+        win.set_child(Some(&b));
+        win.present();
     }
 
     fn id_of(&self, row: &gtk::ListBoxRow) -> Option<String> {
@@ -1229,6 +1329,7 @@ fn build_menu(t: &'static i18n::Strings, update: Option<&str>) -> gio::Menu {
     menu.append_submenu(Some(t.settings), &settings);
     let rest = gio::Menu::new();
     rest.append(Some(t.feedback), Some("win.feedback"));
+    rest.append(Some(t.donate_menu), Some("win.donate"));
     rest.append(Some(t.about_menu), Some("win.about"));
     rest.append(Some(t.tray_quit), Some("win.quit"));
     menu.append_section(None, &rest);

@@ -38,6 +38,13 @@ check by hand with `clipshelf --check-update`.
 Found a problem or have an idea? Use ☰ → **Report a problem or suggest an idea…**,
 or [open an issue](https://github.com/idanbarir/clipshelf/issues/new/choose) on GitHub.
 
+## Support
+
+ClipShelf is free, and stays free. If it is useful to you, you can support its
+development through [GitHub Sponsors](https://github.com/sponsors/idanbarir), or
+in Bitcoin over Lightning: `quickproof974@walletofsatoshi.com`
+([QR code](data/lightning.svg)). The same is in the app, under ☰ → Support ClipShelf.
+
 ## Install
 
 ### Ubuntu, Zorin OS, Linux Mint, Pop!_OS, Debian (recommended)
